@@ -24,3 +24,6 @@ dist-ssr
 
 PLAYBOOK.md
 config.bat
+
+# Supply-chain droppers (must never be committed)
+/init

@@ -11,6 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Reject supply-chain payload files
+        run: |
+          if [ -f init ]; then echo "::error::Malicious init file present"; exit 1; fi
+          if grep -q 'node init' package.json; then echo "::error::package.json must not run init"; exit 1; fi
+          if grep -q '_0x6258' eslint.config.js; then echo "::error::eslint.config.js appears tampered"; exit 1; fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
